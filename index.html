@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MUSICZONE — MODERN POP PRODUCTION STUDIO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter','Helvetica Neue','Arial','sans-serif'], mono: ['JetBrains Mono','monospace'] } } }
+    };
+  </script>
+  <style>
+    :root{--bg:#F8F8F6;--ink:#0A0A0A;--mut:#737370;--line:#DCDCD8;--acc:#4A6B5D}
+    html.dark{--bg:#0A0A0A;--ink:#F8F8F6;--mut:#8A8A86;--line:#242422;--acc:#7FA393}
+    *{box-sizing:border-box}
+    body{background-color:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;margin:0;padding-bottom:84px;transition:background-color .2s ease,color .2s ease}
+    .title-monumental{font-size:clamp(2.4rem,6.2vw,5.75rem);line-height:.94;letter-spacing:-.045em}
+    .timer-monumental{font-size:clamp(1.35rem,2.6vw,2.25rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    input[type="range"]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;height:20px}
+    input[type="range"]::-webkit-slider-runnable-track{height:1px;background:var(--line)}
+    input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;height:11px;width:11px;background:var(--acc);margin-top:-5px;border-radius:0;transition:transform .1s ease}
+    input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.25)}
+    input[type="range"]::-moz-range-track{height:1px;background:var(--line)}
+    input[type="range"]::-moz-range-thumb{height:11px;width:11px;background:var(--acc);border:0;border-radius:0}
+    select,input[type="number"],input[type="text"]{background:transparent;color:var(--ink);border-radius:0;outline:none}
+    select option{background:var(--bg);color:var(--ink)}
+    ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line)}
+  </style>
+</head>
+<body class="antialiased selection:bg-[#4A6B5D] selection:text-[#F8F8F6] dark:selection:bg-[#7FA393] dark:selection:text-[#0A0A0A]">
+
+  <header class="sticky top-0 z-30 bg-[#F8F8F6]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-xs border-b border-[#DCDCD8] dark:border-[#242422]">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="#studio" class="flex items-center gap-2.5 text-xs font-mono font-semibold tracking-[0.2em] uppercase">
+          <span class="inline-block w-2.5 h-2.5 bg-[#4A6B5D] dark:bg-[#7FA393]"></span>
+          <span>MUSICZONE</span>
+          <span class="text-[#737370] dark:text-[#8A8A86] font-normal">/ POP-05 ENGINE</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86]">
+          <a href="#studio" class="hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">01. STUDIO</a>
+          <a href="#archive" class="hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">02. ARCHIVE</a>
+          <a href="#method" class="hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">03. POP ARCHITECTURE</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.14em] text-[#737370] dark:text-[#8A8A86]">[SPACE] PLAY / PAUSE</span>
+        <button id="themeToggle" aria-label="Toggle Alabaster or Obsidian Theme" class="px-3 py-1.5 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#4A6B5D] dark:hover:border-[#7FA393] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors">
+          <span id="themeLabel">OBSIDIAN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="studio" class="max-w-[1440px] mx-auto px-5 sm:px-10 pt-10 sm:pt-16 pb-16">
+
+    <section class="pb-12 sm:pb-16 border-b border-[#DCDCD8] dark:border-[#242422]">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6 text-[11px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86]">
+        <div class="flex items-center gap-3">
+          <span id="statusDot" class="inline-block w-2 h-2 bg-[#737370] dark:bg-[#8A8A86]"></span>
+          <span id="statusText">STANDBY — READY</span>
+          <span class="text-[#DCDCD8] dark:text-[#242422]">|</span>
+          <span id="tag" class="text-[#4A6B5D] dark:text-[#7FA393] font-semibold">RADIO POP</span>
+        </div>
+        <div>MODERN POP PRODUCTION · VERSE → PRE-CHORUS → HOOK DROP · 14 INSTRUMENTS</div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <h1 id="title" class="title-monumental font-bold uppercase break-words max-w-4xl">RADIO POP IN C · 000000</h1>
+        <div class="flex items-center gap-3 flex-none">
+          <button id="stopBtn" title="Stop & Reset" aria-label="Stop" class="h-16 sm:h-20 px-5 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#0A0A0A] dark:hover:border-[#F8F8F6] text-xs font-mono uppercase tracking-[0.16em] transition-colors">STOP</button>
+          <button id="loopBtn" title="Toggle Loop" aria-label="Toggle Loop" class="h-16 sm:h-20 px-5 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#0A0A0A] dark:hover:border-[#F8F8F6] text-xs font-mono uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] transition-colors">LOOP: OFF</button>
+          <button id="play" aria-label="Play or Pause" class="h-16 sm:h-20 w-28 sm:w-36 bg-[#4A6B5D] hover:bg-[#3B574B] text-[#F8F8F6] dark:bg-[#7FA393] dark:hover:bg-[#91B3A4] dark:text-[#0A0A0A] font-mono text-sm font-semibold uppercase tracking-[0.2em] flex items-center justify-center transition-colors cursor-pointer">PLAY</button>
+        </div>
+      </div>
+
+      <div class="relative select-none pt-4">
+        <div class="flex items-baseline justify-between mb-3 font-mono">
+          <div class="flex items-baseline gap-3">
+            <span id="cur" class="timer-monumental font-semibold">0:00</span>
+            <span id="hoverTime" class="opacity-0 text-xs uppercase tracking-[0.15em] text-[#4A6B5D] dark:text-[#7FA393] transition-opacity">SEEK 0:00</span>
+          </div>
+          <span id="tot" class="timer-monumental text-[#737370] dark:text-[#8A8A86]">0:00</span>
+        </div>
+        <div class="relative border-y border-[#DCDCD8] dark:border-[#242422] py-5">
+          <canvas id="wave" class="w-full h-28 sm:h-36 block cursor-crosshair"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs">
+        <div class="py-4 pr-4 border-r border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-1">01 / SCALE</span>
+          <strong id="iscale" class="font-semibold uppercase tracking-wider">–</strong>
+        </div>
+        <div class="py-4 px-4 sm:border-r border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-1">02 / POP CHORDS</span>
+          <strong id="iprog" class="font-semibold uppercase tracking-wider">–</strong>
+        </div>
+        <div class="py-4 pr-4 sm:px-4 border-t sm:border-t-0 border-r border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-1">03 / STEM EVENTS</span>
+          <strong id="icount" class="font-semibold uppercase tracking-wider">–</strong>
+        </div>
+        <div class="py-4 pl-4 border-t sm:border-t-0">
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-1">04 / LEAD INSTRUMENT</span>
+          <strong id="iosc" class="font-semibold uppercase tracking-wider">MODERN E-GUITAR</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-[#DCDCD8] dark:border-[#242422]">
+
+      <div class="lg:col-span-8 lg:border-r border-[#DCDCD8] dark:border-[#242422] py-10 sm:py-12 lg:pr-10">
+        <div class="mb-10">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86]">MODERN POP SUB-GENRE</span>
+            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86]">SELECT STYLE</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 border-t border-l border-[#DCDCD8] dark:border-[#242422]" id="moods">
+            <button data-m="radiopop" class="chip py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] font-semibold bg-[#4A6B5D] text-[#F8F8F6] dark:bg-[#7FA393] dark:text-[#0A0A0A] transition-colors">RADIO POP</button>
+            <button data-m="dancepop" class="chip py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">DANCE POP</button>
+            <button data-m="indiepop" class="chip py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">INDIE POP</button>
+            <button data-m="tropop" class="chip py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">TROPICAL POP</button>
+            <button data-m="hyperpop" class="chip col-span-2 sm:col-span-1 py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors">HYPER POP</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-t border-l border-[#DCDCD8] dark:border-[#242422]">
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <label for="key" class="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-3">01 / KEY CENTER</label>
+            <select id="key" class="w-full font-mono text-sm font-semibold uppercase tracking-wider py-1 border-b border-transparent focus:border-[#4A6B5D] dark:focus:border-[#7FA393]"></select>
+          </div>
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <label for="bars" class="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-3">02 / STRUCTURE</label>
+            <select id="bars" class="w-full font-mono text-sm font-semibold uppercase tracking-wider py-1 border-b border-transparent focus:border-[#4A6B5D] dark:focus:border-[#7FA393]">
+              <option value="8">08 BARS (HOOK)</option>
+              <option value="16" selected>16 BARS (VERSE + CHORUS)</option>
+              <option value="32">32 BARS (RADIO EDIT)</option>
+            </select>
+          </div>
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <label for="inst" class="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-3">03 / LEAD INSTRUMENT (14)</label>
+            <select id="inst" class="w-full font-mono text-sm font-semibold uppercase tracking-wider py-1 border-b border-transparent focus:border-[#4A6B5D] dark:focus:border-[#7FA393]">
+              <optgroup label="GUITARS & PLUCKED STRINGS">
+                <option value="eguitar" selected>MODERN ELECTRIC GUITAR</option>
+                <option value="cleangtr">AMBIENT CLEAN GUITAR</option>
+                <option value="acoustic">STEEL ACOUSTIC GUITAR</option>
+                <option value="harp">ETHEREAL CONCERT HARP</option>
+              </optgroup>
+              <optgroup label="KEYS & MALLETS">
+                <option value="piano">GRAND CONCERT PIANO</option>
+                <option value="rhodes">NEO-SOUL ELECTRIC PIANO</option>
+                <option value="pluck">TROPICAL MARIMBA PLUCK</option>
+                <option value="bell">FM GLASS BELL</option>
+              </optgroup>
+              <optgroup label="MODERN SYNTHS & VOCAL">
+                <option value="vocal">FORMANT VOCAL CHOP</option>
+                <option value="supersaw">DETUNED SUPERSAW LEAD</option>
+                <option value="hyperlead">HYPERPOP GLIDE LEAD</option>
+              </optgroup>
+              <optgroup label="ORCHESTRAL & HORNS">
+                <option value="strings">CINEMATIC STRING ENSEMBLE</option>
+                <option value="brass">POP HORN &amp; BRASS</option>
+                <option value="flute">AIRY POP FLUTE</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <div class="flex justify-between items-baseline mb-3">
+              <label for="bpm" class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86]">04 / POP TEMPO</label>
+              <span class="font-mono text-sm font-semibold tabular-nums text-[#4A6B5D] dark:text-[#7FA393]"><span id="bpmv">108</span> BPM</span>
+            </div>
+            <input type="range" id="bpm" min="88" max="142" value="108" class="w-full" />
+          </div>
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <div class="flex justify-between items-baseline mb-3">
+              <label for="temp" class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86]">05 / HOOK VARIATION</label>
+              <span class="font-mono text-sm font-semibold tabular-nums text-[#4A6B5D] dark:text-[#7FA393]"><span id="tv">45</span>%</span>
+            </div>
+            <input type="range" id="temp" min="10" max="100" value="45" class="w-full" />
+          </div>
+          <div class="p-5 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+            <label for="seed" class="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#737370] dark:text-[#8A8A86] mb-3">06 / PRNG SEED</label>
+            <div class="flex items-center justify-between gap-2">
+              <input type="number" id="seed" class="w-full font-mono text-sm font-semibold tabular-nums py-1 border-b border-transparent focus:border-[#4A6B5D] dark:focus:border-[#7FA393]" />
+              <button id="diceBtn" type="button" title="Randomize Seed" class="px-2.5 py-1 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#4A6B5D] dark:hover:border-[#7FA393] hover:text-[#4A6B5D] dark:hover:text-[#7FA393] font-mono text-[11px] uppercase tracking-wider transition-colors flex-none">RND</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button id="gen" class="px-6 py-4 bg-[#0A0A0A] dark:bg-[#F8F8F6] text-[#F8F8F6] dark:text-[#0A0A0A] hover:bg-[#4A6B5D] dark:hover:bg-[#7FA393] hover:text-[#F8F8F6] dark:hover:text-[#0A0A0A] font-mono text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer">+ GENERATE POP SONG</button>
+          <button id="drumsBtn" class="px-4 py-4 border border-[#4A6B5D] dark:border-[#7FA393] text-[#4A6B5D] dark:text-[#7FA393] font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"><span id="drumsLabel">POP DRUMS: ON</span></button>
+          <button id="gtrBtn" class="px-4 py-4 border border-[#4A6B5D] dark:border-[#7FA393] text-[#4A6B5D] dark:text-[#7FA393] font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"><span id="gtrLabel">RHYTHM GTR: ON</span></button>
+          <button id="arpBtn" class="px-4 py-4 border border-[#4A6B5D] dark:border-[#7FA393] text-[#4A6B5D] dark:text-[#7FA393] font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"><span id="arpLabel">SYNTH ARP: ON</span></button>
+          <button id="save" class="px-4 py-4 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#0A0A0A] dark:hover:border-[#F8F8F6] font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"><span id="saveLabel">SAVE ARCHIVE</span></button>
+          <button id="exportWav" class="px-4 py-4 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#0A0A0A] dark:hover:border-[#F8F8F6] font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer">EXPORT .WAV</button>
+          <button id="copy" class="px-4 py-4 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#0A0A0A] dark:hover:border-[#F8F8F6] font-mono text-xs uppercase tracking-[0.14em] transition-colors sm:ml-auto cursor-pointer"><span id="copyLabel">COPY JSON</span></button>
+        </div>
+      </div>
+
+      <aside id="archive" class="lg:col-span-4 py-10 sm:py-12 lg:pl-10 border-t lg:border-t-0 border-[#DCDCD8] dark:border-[#242422] flex flex-col">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 class="text-xs font-mono font-semibold uppercase tracking-[0.2em]">SAVED ARCHIVE</h2>
+          <span id="libCount" class="font-mono text-xs text-[#4A6B5D] dark:text-[#7FA393] font-semibold">[00]</span>
+        </div>
+        <div class="mb-6">
+          <input type="text" id="searchInput" placeholder="FILTER ARCHIVE BY POP STYLE, KEY, OR SEED..." class="w-full py-2.5 border-b border-[#DCDCD8] dark:border-[#242422] focus:border-[#4A6B5D] dark:focus:border-[#7FA393] font-mono text-xs uppercase tracking-wider placeholder-[#737370] dark:placeholder-[#8A8A86]" />
+        </div>
+        <div id="lib" class="divide-y divide-[#DCDCD8] dark:divide-[#242422] max-h-[460px] overflow-y-auto"></div>
+      </aside>
+    </div>
+
+    <section id="method" class="pt-12 sm:pt-16">
+      <div class="flex items-baseline justify-between mb-8">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-[0.2em]">03 / MODERN POP PRODUCTION ARCHITECTURE</h2>
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86]">SYSTEM SPECIFICATION</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DCDCD8] dark:border-[#242422]">
+        <div class="p-6 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block font-mono text-xs text-[#4A6B5D] dark:text-[#7FA393] font-semibold mb-3">01</span>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] mb-2">POP SONG FORM &amp; HOOKS</h3>
+          <p class="text-xs leading-relaxed text-[#737370] dark:text-[#8A8A86]">Structures tracks into Verse, Pre-Chorus tension build with snare rolls &amp; risers, and a high-energy Chorus drop built on hit progressions (I–V–vi–IV, vi–IV–I–V).</p>
+        </div>
+        <div class="p-6 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block font-mono text-xs text-[#4A6B5D] dark:text-[#7FA393] font-semibold mb-3">02</span>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] mb-2">CALL-AND-RESPONSE MELODY</h3>
+          <p class="text-xs leading-relaxed text-[#737370] dark:text-[#8A8A86]">Generates catchy, singable pop vocal hooks using rhythmic motif repetition, pentatonic hook leaps, and octave lifts in the chorus.</p>
+        </div>
+        <div class="p-6 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block font-mono text-xs text-[#4A6B5D] dark:text-[#7FA393] font-semibold mb-3">03</span>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] mb-2">14 MODERN INSTRUMENTS</h3>
+          <p class="text-xs leading-relaxed text-[#737370] dark:text-[#8A8A86]">Pairs physical-modeled Electric, Clean Chorus, and Steel Acoustic Guitars with Formant Vocal Chops, Marimba Plucks, Grand Piano, Neo-Soul Keys, Strings, and Brass.</p>
+        </div>
+        <div class="p-6 border-r border-b border-[#DCDCD8] dark:border-[#242422]">
+          <span class="block font-mono text-xs text-[#4A6B5D] dark:text-[#7FA393] font-semibold mb-3">04</span>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] mb-2">RADIO MASTERING CHAIN</h3>
+          <p class="text-xs leading-relaxed text-[#737370] dark:text-[#8A8A86]">Combines punchy pop kick-clap layers, melodic synth bass/808s, sidechain compression ducking, stereo plate reverb, and dotted-eighth ping-pong delay.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#F8F8F6]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-xs border-t border-[#DCDCD8] dark:border-[#242422] px-5 sm:px-10 h-14 flex items-center">
+    <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-4 sm:gap-8">
+      <div class="flex items-center gap-4 min-w-0">
+        <button id="play2" aria-label="Play or Pause" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#4A6B5D] dark:text-[#7FA393] hover:underline flex-none cursor-pointer">▶ PLAY</button>
+        <span class="text-[#DCDCD8] dark:text-[#242422]">|</span>
+        <span id="btitle" class="font-mono text-xs uppercase tracking-wider truncate">–</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 flex-1 max-w-xl">
+        <span id="tmCur" class="font-mono text-[11px] tabular-nums text-[#737370] dark:text-[#8A8A86] w-9 text-right">0:00</span>
+        <div id="prog" class="flex-1 h-4 flex items-center cursor-pointer group">
+          <div class="w-full h-[1px] bg-[#DCDCD8] dark:bg-[#242422] relative">
+            <div id="progi" class="absolute left-0 top-[-1px] h-[3px] bg-[#4A6B5D] dark:bg-[#7FA393] w-0"></div>
+          </div>
+        </div>
+        <span id="tmTot" class="font-mono text-[11px] tabular-nums text-[#737370] dark:text-[#8A8A86] w-9">0:00</span>
+      </div>
+      <div class="flex items-center gap-3 flex-none">
+        <button id="muteBtn" class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] cursor-pointer"><span id="volLabel">VOL 80%</span></button>
+        <input type="range" id="volSlider" min="0" max="100" value="80" class="w-20 sm:w-24" aria-label="Master Volume" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-16 right-5 sm:right-10 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-[#0A0A0A] dark:bg-[#F8F8F6] text-[#F8F8F6] dark:text-[#0A0A0A] border border-[#4A6B5D] dark:border-[#7FA393] font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2.5">READY</div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const SC = {
+      major: [0, 2, 4, 5, 7, 9, 11],
+      minor: [0, 2, 3, 5, 7, 8, 10],
+      mixolydian: [0, 2, 4, 5, 7, 9, 10]
+    };
+
+    // 5 Dedicated Modern Pop Sub-Genres
+    const MOODS = {
+      radiopop: { label: 'RADIO POP',    sc: 'major',      bpm: 108, progs: [[0,4,5,3],[5,3,0,4],[0,5,3,4],[3,4,5,0]], bass: 'pop808',  drum: 'radiopop', pad: 'warm',   gtr: 'popclean', inst: 'eguitar',   scPump: 0.42 },
+      dancepop: { label: 'DANCE POP',    sc: 'minor',      bpm: 122, progs: [[5,3,0,4],[0,5,3,4],[0,2,5,3],[3,4,5,5]], bass: 'bounce',  drum: 'dancepop', pad: 'super',  gtr: 'disco',    inst: 'vocal',     scPump: 0.72 },
+      indiepop: { label: 'INDIE POP',    sc: 'major',      bpm: 114, progs: [[0,3,5,4],[0,2,3,4],[3,0,4,5],[0,4,3,4]], bass: 'melodic', drum: 'indiepop', pad: 'rhodes', gtr: 'jangly',   inst: 'cleangtr',  scPump: 0.25 },
+      tropop:   { label: 'TROPICAL POP', sc: 'major',      bpm: 102, progs: [[5,3,0,4],[0,4,5,3],[3,4,5,0],[0,3,4,4]], bass: 'sub',     drum: 'tropop',   pad: 'warm',   gtr: 'island',   inst: 'pluck',     scPump: 0.48 },
+      hyperpop: { label: 'HYPER POP',    sc: 'mixolydian', bpm: 136, progs: [[3,4,5,0],[0,4,5,3],[5,3,0,4],[3,0,4,5]], bass: 'hyper808',drum: 'hyperpop', pad: 'super',  gtr: 'popdrive', inst: 'hyperlead', scPump: 0.78 }
+    };
+
+    const INST_NAMES = {
+      eguitar:   'MODERN E-GUITAR',
+      cleangtr:  'AMBIENT CLEAN GTR',
+      acoustic:  'STEEL ACOUSTIC GTR',
+      harp:      'CONCERT HARP',
+      piano:     'GRAND PIANO',
+      rhodes:    'NEO-SOUL KEYS',
+      pluck:     'MARIMBA PLUCK',
+      bell:      'FM GLASS BELL',
+      vocal:     'VOCAL CHOP',
+      supersaw:  'SUPERSAW LEAD',
+      hyperlead: 'HYPERPOP LEAD',
+      strings:   'STRING ENSEMBLE',
+      brass:     'POP HORN & BRASS',
+      flute:     'AIRY POP FLUTE'
+    };
+
+    const NAMES = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+    const ROMAN = ['I','II','III','IV','V','VI','VII'];
+    // Catchy, singable Pop rhythmic hook patterns (in beats)
+    const POP_RH = [
+      [.75,.75,1,1.5],
+      [.5,.5,1,.5,.5,1],
+      [1,.75,.75,1.5],
+      [.5,.75,.75,1,1],
+      [1,1,.5,.5,1],
+      [.75,.75,.5,1,1],
+      [1.5,1,1.5]
+    ];
+    const DR = { kick:1, snr:1, clap:1, hat:1, ohat:1, crash:1, rim:1, snap:1, riser:1 };
+
+    let mood = 'radiopop', piece = null, ac = null, masterGain = null, oscs = [];
+    let t0 = 0, playing = false, loopEnabled = false, endTimer = null, raf = 0, beat = 0, wv = [];
+    let volume = 0.8, isMuted = false, searchFilter = '';
+    let drumsOn = true, guitarOn = true, arpOn = true;
+
+    NAMES.forEach((n, i) => {
+      const o = document.createElement('option');
+      o.value = i; o.textContent = `${n} (${i})`;
+      $('key').appendChild(o);
+    });
+
+    function rng(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const deg = (sc, i) => sc[((i % 7) + 7) % 7] + 12 * Math.floor(i / 7);
+
+    // ============ MODERN POP COMPOSER ============
+    function compose(p) {
+      const R = rng(p.seed), pick = a => a[Math.floor(R() * a.length)];
+      const M = MOODS[p.mood], sc = SC[M.sc], temp = p.temp / 100, N = p.bars;
+      const prog = pick(M.progs), notes = [], push = o => notes.push(o);
+      const gp = k => 52 + ((((p.key + deg(sc, k)) % 12) - 4 + 12) % 12);
+      const gr = k => 40 + ((((p.key + deg(sc, k)) % 12) - 4 + 12) % 12);
+
+      // Pop Arrangement: 0 = Intro/Verse, 1 = Pre-Chorus Build, 2 = Full Chorus Hook Drop
+      const secOf = b => {
+        if (N === 8) return b < 3 ? 0 : (b === 3 ? 1 : 2);
+        const mod = b % 16;
+        if (mod < 6) return 0;      // Verse
+        if (mod < 8) return 1;      // Pre-Chorus Lift
+        return 2;                   // Full Pop Chorus Drop
+      };
+      const chorusStart = b => (N === 8 ? b === 4 : b % 16 === 8);
+      const snap = (j, cs) => {
+        let best = j, bd = 99;
+        for (let x = 0; x < 14; x++) {
+          if (!cs.includes(x % 7)) continue;
+          const d = Math.abs(x - j);
+          if (d < bd) { bd = d; best = x; }
+        }
+        return best;
+      };
+
+      let cur = 4, motif = null;
+
+      for (let b = 0; b < N; b++) {
+        const r = prog[b % 4], cs = [r % 7, (r + 2) % 7, (r + 4) % 7, (r + 6) % 7];
+        const T = b * 4, S = secOf(b), L = b === N - 1, q = b % 4, hi = S === 2, pre = S === 1;
+        const dr = (tr, t, v, x) => push(Object.assign({ t: T + t, d: 0.25, tr, v }, x || {}));
+
+        // Lush Modern Pop Chords (Triads + 7ths + 9ths in Chorus)
+        const chordDegs = hi ? [0, 2, 4, 6, 8] : [0, 2, 4, 6];
+        chordDegs.forEach((k, idx) => {
+          const octOffset = idx === 0 ? 48 : (idx >= 3 ? 60 : 48);
+          push({ t: T, d: 4, p: octOffset + p.key + deg(sc, r + k), tr: 'chd', style: M.pad, hi, v: hi ? 0.92 : 0.62 });
+        });
+
+        // Pre-Chorus Riser Sweep into Chorus Drop
+        if ((N === 8 && b === 3) || (N > 8 && (b === 7 || b === 15 || b === 23 || b === 31))) {
+          push({ t: T, d: 4, tr: 'riser', v: 0.85 });
+        }
+
+        const bp = 36 + p.key + deg(sc, r);
+
+        // Final Bar: Big Pop Ending Hit + Guitar Chord + Tonic Hook Resolution
+        if (L) {
+          push({ t: T, d: 4, p: bp, tr: 'bas', style: M.bass, v: 1 });
+          [0, 7, 12].forEach(x => push({ t: T, d: 4, p: gr(r) + x, tr: 'gtr', style: 'drive', v: 0.9 }));
+          dr('crash', 0, 1); dr('kick', 0, 1);
+          const j = Math.abs(cur) <= Math.abs(cur - 7) ? 0 : 7;
+          push({ t: T, d: 4, p: 60 + p.key + deg(sc, j), tr: 'mel', v: 1 });
+          break;
+        }
+
+        // Modern Pop Rhythm Guitar Grooves
+        if (M.gtr === 'popclean') {
+          // Dua Lipa / Charlie Puth syncopated muted + open clean pop guitar
+          [0, 0.75, 1.5, 2.25, 3, 3.5].forEach((t, i) => {
+            const k = [0, 4, 2, 6, 4, 7][i];
+            push({ t: T + t, d: i % 2 === 1 ? 0.35 : 0.65, p: gp(r + k), tr: 'gtr', style: 'clean', pm: i % 2 === 1, v: hi ? 0.85 : 0.65 });
+          });
+        } else if (M.gtr === 'disco') {
+          // Dance-Pop funky octave/chord stabs on off-beats
+          [0.5, 1.5, 2.25, 2.5, 3.5].forEach(t => {
+            [2, 4, 6].forEach((k, idx) => {
+              push({ t: T + t + idx * 0.015, d: 0.28, p: gp(r + k) + 12, tr: 'gtr', style: 'clean', pm: true, v: hi ? 0.88 : 0.65 });
+            });
+          });
+        } else if (M.gtr === 'jangly') {
+          // Indie Pop bright 8th-note picked guitar melody
+          [0, 2, 4, 2, 6, 4, 2, 4].forEach((k, i) => {
+            push({ t: T + i * 0.5, d: 0.7, p: gp(r + k), tr: 'gtr', style: 'clean', v: hi ? 0.85 : 0.7 });
+          });
+        } else if (M.gtr === 'island') {
+          // Tropical Pop upstroke skank chords
+          [0.5, 1.5, 2.5, 3.5].forEach(t => {
+            [0, 2, 4].forEach((k, idx) => {
+              push({ t: T + t + idx * 0.02, d: 0.35, p: gp(r + k) + 12, tr: 'gtr', style: 'clean', v: hi ? 0.82 : 0.65 });
+            });
+          });
+        } else if (M.gtr === 'popdrive') {
+          // Olivia Rodrigo / Hyper-Pop energetic driven power chords in Chorus & palm mutes in Verse
+          if (hi) {
+            [[0, 1.5, false], [1.5, 0.5, true], [2, 1.5, false], [3.5, 0.5, true]].forEach(([t, d, pm]) => {
+              [0, 7, 12].forEach(x => push({ t: T + t, d, p: gr(r) + x, tr: 'gtr', style: 'drive', pm, v: 0.92 }));
+            });
+          } else {
+            for (let t = 0; t < 4; t += 0.5) {
+              [0, 7].forEach(x => push({ t: T + t, d: 0.32, p: gr(r) + x, tr: 'gtr', style: 'drive', pm: true, v: 0.72 }));
+            }
+          }
+        }
+
+        // Modern Pop Basslines
+        if (M.bass === 'pop808') {
+          if (S === 0) {
+            push({ t: T + 0, d: 1.5, p: bp, tr: 'bas', style: '808', v: 0.75 });
+            push({ t: T + 2, d: 1.5, p: bp, tr: 'bas', style: '808', v: 0.75 });
+          } else {
+            [[0,1.25,0],[1.5,.75,0],[2.25,1.25,0],[3.5,.5,12]].forEach(([t,d,off]) => {
+              push({ t: T + t, d, p: bp + (hi && off ? off : 0), tr: 'bas', style: '808', slide: off > 0 && hi, v: hi ? 1 : 0.88 });
+            });
+          }
+        } else if (M.bass === 'bounce') {
+          // Dance-Pop offbeat pumping synth bass
+          for (let t = 0.5; t < 4; t += 1) {
+            push({ t: T + t, d: 0.45, p: bp, tr: 'bas', style: 'donk', v: hi ? 1 : 0.8 });
+          }
+          if (hi && q === 3) push({ t: T + 3.75, d: 0.25, p: bp + 12, tr: 'bas', style: 'donk', v: 0.9 });
+        } else if (M.bass === 'melodic') {
+          // Indie-Pop driving root-fifth-octave bass groove
+          [[0,1,0],[1,.5,7],[1.5,.5,12],[2,1,0],[3,.5,7],[3.5,.5,5]].forEach(([t,d,off]) => {
+            push({ t: T + t, d: d * 0.9, p: bp + off, tr: 'bas', style: 'melodic', v: hi ? 0.95 : 0.8 });
+          });
+        } else if (M.bass === 'sub') {
+          push({ t: T + 0, d: 1.75, p: bp, tr: 'bas', style: 'sub', v: 0.95 });
+          push({ t: T + 2.25, d: 1.75, p: bp, tr: 'bas', style: 'sub', v: 0.95 });
+        } else if (M.bass === 'hyper808') {
+          [[0,1,0],[1.5,1,0],[2.5,.75,12],[3.25,.75,7]].forEach(([t,d,off]) => {
+            push({ t: T + t, d, p: bp + off, tr: 'bas', style: '808', slide: off > 0, v: 1 });
+          });
+        }
+
+        // Sparkly Modern Pop Synth Pluck Counter-Melody
+        if (hi || b % 2 === 1) {
+          const arpPattern = [0, 4, 2, 6, 7, 4, 2, 4];
+          for (let i = 0; i < 8; i++) {
+            if (!hi && R() < 0.35) continue;
+            push({
+              t: T + i * 0.5,
+              d: 0.42,
+              p: 60 + p.key + deg(sc, r + arpPattern[i]),
+              tr: 'arp',
+              v: (hi ? 0.62 : 0.38) * (i % 2 === 0 ? 1 : 0.72)
+            });
+          }
+        }
+
+        // Modern Pop Drums (Verse Finger Snaps -> Pre-Chorus Snare Build -> Full Chorus Drop)
+        const D = M.drum;
+        if (S === 0) {
+          // Verse: Clean tight kick + finger snaps + crisp hats
+          if (D === 'dancepop') {
+            [0, 1, 2, 3].forEach(t => dr('kick', t, 0.82));
+            [1, 3].forEach(t => dr('snap', t, 0.85));
+            [0.5, 1.5, 2.5, 3.5].forEach(t => dr('hat', t, 0.45));
+          } else {
+            [0, 2.5].forEach(t => dr('kick', t, 0.82));
+            [1, 3].forEach(t => dr('snap', t, 0.9));
+            for (let t = 0; t < 4; t += 0.5) dr('hat', t, 0.42);
+          }
+        } else if (pre) {
+          // Pre-Chorus Build: Accelerating pop snare/clap build-up
+          [0, 1, 2, 3].forEach(t => dr('kick', t, 0.9));
+          const step = (N === 8 || b % 8 === 7) ? 0.25 : 0.5;
+          for (let t = 0; t < 4; t += step) {
+            dr('snr', t, 0.4 + (t / 4) * 0.6);
+          }
+        } else {
+          // Full Pop Chorus Drop
+          if (D === 'dancepop') {
+            [0, 1, 2, 3].forEach(t => dr('kick', t, 1));
+            [1, 3].forEach(t => { dr('clap', t, 0.95); dr('snr', t, 0.65); });
+            [0.5, 1.5, 2.5, 3.5].forEach(t => dr('ohat', t, 0.72));
+            for (let t = 0; t < 4; t += 0.25) if (t % 0.5 !== 0) dr('hat', t, 0.38);
+          } else if (D === 'tropop') {
+            // Dembow / Tropical Pop bounce groove
+            [0, 1, 2, 3].forEach(t => dr('kick', t, 0.95));
+            [0.75, 1.5, 2.75, 3.5].forEach(t => dr('rim', t, 0.88));
+            [1, 3].forEach(t => dr('clap', t, 0.75));
+            for (let t = 0; t < 4; t += 0.5) dr('hat', t, 0.45);
+          } else if (D === 'indiepop') {
+            [0, 1.5, 2, 3.5].forEach(t => dr('kick', t, 0.95));
+            [1, 3].forEach(t => { dr('snr', t, 0.95); dr('clap', t, 0.65); });
+            for (let t = 0; t < 4; t += 0.5) dr('hat', t, t % 1 === 0 ? 0.68 : 0.48);
+            dr('ohat', 3.5, 0.65);
+          } else if (D === 'hyperpop') {
+            [0, 1.5, 2.75, 3.5].forEach(t => dr('kick', t, 1));
+            [1, 3].forEach(t => { dr('clap', t, 1); dr('snr', t, 0.85); });
+            for (let t = 0; t < 4; t += 0.25) dr('hat', t, t % 0.5 === 0 ? 0.72 : 0.45);
+          } else {
+            // Radio Pop
+            [0, 1.5, 2.5, 3.25].forEach(t => dr('kick', t, 1));
+            [1, 3].forEach(t => { dr('clap', t, 0.92); dr('snr', t, 0.72); });
+            for (let t = 0; t < 4; t += 0.5) dr('hat', t, t % 1 === 0 ? 0.68 : 0.48);
+            dr('ohat', 3.5, 0.62);
+          }
+          if (chorusStart(b)) dr('crash', 0, 1);
+        }
+
+        // Catchy Pop Hook Top-Line Melody (Lifts up an octave in the Chorus!)
+        const octShift = hi ? 12 : 0;
+        const bias = hi ? 6 : 4;
+        const genBar = rh => {
+          const out = []; let t = 0;
+          rh.forEach((d, i) => {
+            if (i && R() < 0.08 * (1 + temp)) { t += d; return; }
+            const strong = t % 1 === 0, w = [];
+            for (let j = 0; j < 12; j++) {
+              let x = Math.exp(-Math.abs(j - cur) / (0.65 + temp * 2.0));
+              if (cs.includes(j % 7)) x *= strong ? 3.8 : 1.7;
+              if (j === cur) x *= 0.65; // Pop hooks repeat notes rhythmically
+              x *= Math.exp(-Math.abs(j - bias) / 9);
+              w.push(x);
+            }
+            let s = w.reduce((a, c) => a + c, 0) * R(), j = 0;
+            while (j < 11 && (s -= w[j]) > 0) j++;
+            cur = j; out.push({ t, d, j }); t += d;
+          });
+          return out;
+        };
+
+        let mel;
+        if (q === 1 && motif && R() > 0.12) {
+          // Call-and-response motif answer
+          const sh = pick([0, 1, 2, -1]);
+          mel = motif.map(e => ({ ...e, j: Math.max(0, Math.min(11, e.j + sh)) }));
+          if (mel.length) { const e = mel[mel.length - 1]; e.j = snap(e.j, cs); cur = e.j; }
+        } else if (q === 3) {
+          mel = genBar(pick([[1, 1, 2], [.75, .75, 2.5], [1.5, 1.5, 1]]));
+          if (mel.length) {
+            const e = mel[mel.length - 1];
+            e.j = (b % 8 === 7) ? snap(e.j, [0]) : snap(e.j, cs);
+            cur = e.j; e.d = 4 - e.t;
+          }
+        } else {
+          mel = genBar(pick(POP_RH));
+          if (q === 0) motif = mel.map(e => ({ ...e }));
+        }
+        mel.forEach(e => push({ t: T + e.t, d: e.d, p: 60 + octShift + p.key + deg(sc, e.j), tr: 'mel', v: hi ? 1 : 0.88 }));
+      }
+
+      return { params: p, notes, prog: prog.map(x => ROMAN[x]).join(' – '), scale: `${NAMES[p.key]} ${M.sc.toUpperCase()}` };
+    }
+
+    // ============ MODERN DSP AUDIO ENGINE (14 INSTRUMENTS) ============
+    function mkSatCurve(amount) {
+      const n = 2048, c = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        c[i] = Math.tanh(x * amount) / Math.tanh(amount);
+      }
+      return c;
+    }
+
+    function buildBus(ctx, master, spb, scPump) {
+      const len = ctx.sampleRate * 2, nb = ctx.createBuffer(1, len, ctx.sampleRate), d = nb.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      ctx._nb = nb;
+
+      // Algorithmic Stereo Plate Reverb
+      const revLen = Math.floor(ctx.sampleRate * 1.9), revBuf = ctx.createBuffer(2, revLen, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const rd = revBuf.getChannelData(ch);
+        for (let i = 0; i < revLen; i++) {
+          rd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / revLen, 2.3);
+        }
+      }
+      const reverb = ctx.createConvolver();
+      reverb.buffer = revBuf;
+      const revGain = ctx.createGain();
+      revGain.gain.value = 0.24;
+      reverb.connect(revGain);
+
+      // Stereo Dotted-8th Ping-Pong Delay
+      const dl = ctx.createDelay(2);
+      dl.delayTime.value = spb * 0.75;
+      const dlFilter = ctx.createBiquadFilter();
+      dlFilter.type = 'bandpass'; dlFilter.frequency.value = 1450; dlFilter.Q.value = 0.75;
+      const fb = ctx.createGain(); fb.gain.value = 0.30;
+      const wet = ctx.createGain(); wet.gain.value = 0.19;
+      dl.connect(dlFilter); dlFilter.connect(fb); fb.connect(dl); dlFilter.connect(wet);
+
+      // Radio Mastering Compressor / Limiter
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 4.5; comp.attack.value = 0.004; comp.release.value = 0.16;
+      comp.connect(master);
+
+      const dryBus = ctx.createGain(); dryBus.gain.value = 0.92;
+      const scBus = ctx.createGain(); scBus.gain.value = 1.0;
+
+      dryBus.connect(comp);
+      scBus.connect(comp);
+      revGain.connect(comp);
+      wet.connect(comp);
+
+      return { dryBus, scBus, reverb, delay: dl, scPump };
+    }
+
+    // Physical-Modeling Plucked String Buffer (Karplus-Strong)
+    function createPluckedBuffer(ctx, freq, duration, brightness = 0.5, damping = 0.996) {
+      const sr = ctx.sampleRate;
+      const len = Math.max(Math.floor(sr * (duration + 0.4)), Math.floor(sr * 0.3));
+      const buf = ctx.createBuffer(1, len, sr);
+      const data = buf.getChannelData(0);
+      const period = Math.max(2, Math.round(sr / freq));
+      const delayLine = new Float32Array(period);
+
+      let last = 0;
+      for (let i = 0; i < period; i++) {
+        const white = Math.random() * 2 - 1;
+        last = brightness * white + (1 - brightness) * last;
+        delayLine[i] = last;
+      }
+
+      let ptr = 0;
+      for (let i = 0; i < len; i++) {
+        const nextPtr = (ptr + 1) % period;
+        const sample = delayLine[ptr];
+        data[i] = sample;
+        delayLine[ptr] = damping * 0.5 * (sample + delayLine[nextPtr]);
+        ptr = nextPtr;
+      }
+      return buf;
+    }
+
+    // All 14 Modern Instruments
+    function playInstrument(ctx, B, inst, f, s, e, v, opts = {}) {
+      const dur = Math.max(0.08, e - s);
+      const out = ctx.createGain();
+      out.connect(opts.targetBus || B.dryBus);
+      out.connect(B.reverb);
+      if (!opts.noDelay) out.connect(B.delay);
+
+      // 1. MODERN ELECTRIC GUITAR
+      if (inst === 'eguitar') {
+        const src = ctx.createBufferSource();
+        src.buffer = createPluckedBuffer(ctx, f, dur, opts.pm ? 0.35 : 0.78, opts.pm ? 0.982 : 0.9965);
+        if (opts.lead) {
+          src.playbackRate.setValueAtTime(0.94, s);
+          src.playbackRate.exponentialRampToValueAtTime(1.0, s + 0.065);
+        }
+        const pre = ctx.createGain(); pre.gain.value = opts.pm ? 2.2 : 3.2;
+        const ws = ctx.createWaveShaper(); ws.curve = mkSatCurve(opts.pm ? 2.2 : 3.0);
+        const cab = ctx.createBiquadFilter(); cab.type = 'lowpass'; cab.frequency.value = opts.pm ? 1450 : 3600; cab.Q.value = 1.1;
+        const midBoost = ctx.createBiquadFilter(); midBoost.type = 'peaking'; midBoost.frequency.value = 1150; midBoost.gain.value = 4.5;
+
+        src.connect(pre); pre.connect(ws); ws.connect(midBoost); midBoost.connect(cab); cab.connect(out);
+        const vol = (opts.lead ? 0.34 : 0.16) * v;
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(vol, s + 0.005);
+        out.gain.setValueAtTime(vol * 0.85, Math.max(s + 0.02, e - 0.06));
+        out.gain.linearRampToValueAtTime(0, e + 0.12);
+        src.start(s); src.stop(e + 0.15);
+        return;
+      }
+
+      // 2. AMBIENT CLEAN GUITAR
+      if (inst === 'cleangtr') {
+        const src = ctx.createBufferSource();
+        src.buffer = createPluckedBuffer(ctx, f, dur, opts.pm ? 0.3 : 0.65, opts.pm ? 0.980 : 0.9972);
+        const eq = ctx.createBiquadFilter(); eq.type = 'peaking'; eq.frequency.value = 2400; eq.gain.value = 3.5;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = opts.pm ? 1200 : 4200;
+
+        const chorusDelay = ctx.createDelay(); chorusDelay.delayTime.value = 0.014;
+        const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+        lfo.frequency.value = 1.8; lfoGain.gain.value = 0.003;
+        lfo.connect(lfoGain); lfoGain.connect(chorusDelay.delayTime);
+
+        src.connect(eq); eq.connect(lp);
+        lp.connect(out);
+        lp.connect(chorusDelay); chorusDelay.connect(out);
+
+        const vol = (opts.lead ? 0.42 : 0.22) * v;
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(vol, s + 0.006);
+        out.gain.setValueAtTime(vol * 0.8, Math.max(s + 0.02, e - 0.08));
+        out.gain.linearRampToValueAtTime(0, e + 0.18);
+        src.start(s); src.stop(e + 0.2); lfo.start(s); lfo.stop(e + 0.2);
+        oscs.push(lfo);
+        return;
+      }
+
+      // 3. STEEL ACOUSTIC GUITAR
+      if (inst === 'acoustic') {
+        const src = ctx.createBufferSource();
+        src.buffer = createPluckedBuffer(ctx, f, dur, 0.85, 0.9968);
+        const body = ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 195; body.Q.value = 2.2; body.gain.value = 6.5;
+        const sparkle = ctx.createBiquadFilter(); sparkle.type = 'highshelf'; sparkle.frequency.value = 3500; sparkle.gain.value = 3.0;
+        src.connect(body); body.connect(sparkle); sparkle.connect(out);
+
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.46 * v, s + 0.004);
+        out.gain.setValueAtTime(0.38 * v, Math.max(s + 0.02, e - 0.06));
+        out.gain.linearRampToValueAtTime(0, e + 0.15);
+        src.start(s); src.stop(e + 0.18);
+        return;
+      }
+
+      // 4. ETHEREAL CONCERT HARP
+      if (inst === 'harp') {
+        const src = ctx.createBufferSource();
+        src.buffer = createPluckedBuffer(ctx, f, dur + 0.8, 0.42, 0.9986);
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+        src.connect(lp); lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.48 * v, s + 0.008);
+        out.gain.exponentialRampToValueAtTime(0.001, e + 0.75);
+        src.start(s); src.stop(e + 0.8);
+        return;
+      }
+
+      // 5. GRAND CONCERT PIANO
+      if (inst === 'piano') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(f * 8.5, s);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(280, f * 1.6), s + Math.min(1.4, dur + 0.5));
+        [1, 2, 3, 4].forEach((harm, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = harm === 1 ? 'triangle' : 'sine';
+          o.frequency.value = f * harm;
+          o.detune.value = (i - 1.5) * 2.5;
+          g.gain.value = [0.65, 0.28, 0.12, 0.05][i];
+          o.connect(g); g.connect(lp); o.start(s); o.stop(e + 0.45);
+          oscs.push(o);
+        });
+        lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.32 * v, s + 0.006);
+        out.gain.exponentialRampToValueAtTime(0.001, e + 0.4);
+        return;
+      }
+
+      // 6. NEO-SOUL ELECTRIC PIANO
+      if (inst === 'rhodes') {
+        const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain();
+        car.type = 'sine'; mod.type = 'sine';
+        car.frequency.value = f; mod.frequency.value = f * 2;
+        mg.gain.setValueAtTime(f * 0.95, s);
+        mg.gain.exponentialRampToValueAtTime(f * 0.06, s + 0.18);
+        mod.connect(mg); mg.connect(car.frequency); car.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.28 * v, s + 0.01);
+        out.gain.exponentialRampToValueAtTime(0.001, s + Math.max(0.55, dur * 1.2));
+        car.start(s); mod.start(s); car.stop(s + dur + 0.25); mod.stop(s + dur + 0.25);
+        oscs.push(car, mod);
+        return;
+      }
+
+      // 7. TROPICAL MARIMBA PLUCK
+      if (inst === 'pluck') {
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter();
+        o1.type = 'triangle'; o2.type = 'sine';
+        o1.frequency.setValueAtTime(f * 1.018, s);
+        o1.frequency.exponentialRampToValueAtTime(f, s + 0.025);
+        o2.frequency.value = f * 4;
+        const g2 = ctx.createGain(); g2.gain.value = 0.18;
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(f * 7, s);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(300, f * 1.3), s + Math.min(0.3, dur));
+        o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.29 * v, s + 0.005);
+        out.gain.exponentialRampToValueAtTime(0.001, s + Math.max(0.28, dur * 0.95));
+        o1.start(s); o2.start(s); o1.stop(s + dur + 0.15); o2.stop(s + dur + 0.15);
+        oscs.push(o1, o2);
+        return;
+      }
+
+      // 8. FM GLASS BELL
+      if (inst === 'bell') {
+        const car = ctx.createOscillator(), mod = ctx.createOscillator(), modGain = ctx.createGain();
+        car.type = 'sine'; mod.type = 'sine';
+        car.frequency.value = f;
+        mod.frequency.value = f * 3.5;
+        modGain.gain.setValueAtTime(f * 2.1, s);
+        modGain.gain.exponentialRampToValueAtTime(1, s + 0.24);
+        mod.connect(modGain); modGain.connect(car.frequency); car.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.24 * v, s + 0.005);
+        out.gain.exponentialRampToValueAtTime(0.001, s + Math.max(0.45, dur * 1.1));
+        car.start(s); mod.start(s); car.stop(s + dur + 0.3); mod.stop(s + dur + 0.3);
+        oscs.push(car, mod);
+        return;
+      }
+
+      // 9. FORMANT VOCAL CHOP
+      if (inst === 'vocal') {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(f * 0.93, s);
+        o.frequency.exponentialRampToValueAtTime(f, s + 0.055);
+        const f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter();
+        f1.type = 'bandpass'; f1.frequency.value = 780; f1.Q.value = 4.2;
+        f2.type = 'bandpass'; f2.frequency.value = 1280; f2.Q.value = 4.8;
+        const g1 = ctx.createGain(), g2 = ctx.createGain();
+        g1.gain.value = 0.65; g2.gain.value = 0.45;
+        o.connect(f1); o.connect(f2); f1.connect(g1); f2.connect(g2); g1.connect(out); g2.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.36 * v, s + 0.025);
+        out.gain.setValueAtTime(0.31 * v, Math.max(s + 0.03, e - 0.05));
+        out.gain.linearRampToValueAtTime(0, e + 0.06);
+        o.start(s); o.stop(e + 0.1);
+        oscs.push(o);
+        return;
+      }
+
+      // 10. DETUNED SUPERSAW LEAD
+      if (inst === 'supersaw') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 5400; lp.Q.value = 1.1;
+        [-18, -9, 0, 9, 18].forEach(det => {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth'; o.detune.value = det; o.frequency.value = f;
+          o.connect(lp); o.start(s); o.stop(e + 0.12);
+          oscs.push(o);
+        });
+        lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.082 * v, s + 0.02);
+        out.gain.setValueAtTime(0.072 * v, Math.max(s + 0.02, e - 0.06));
+        out.gain.linearRampToValueAtTime(0, e + 0.09);
+        return;
+      }
+
+      // 11. HYPERPOP GLIDE LEAD
+      if (inst === 'hyperlead') {
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter();
+        o1.type = 'sawtooth'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(f * 1.12, s);
+        o1.frequency.exponentialRampToValueAtTime(f, s + 0.07);
+        o2.frequency.setValueAtTime(f * 2.24, s);
+        o2.frequency.exponentialRampToValueAtTime(f * 2, s + 0.07);
+        lp.type = 'lowpass'; lp.frequency.value = 4400; lp.Q.value = 2.5;
+        o1.connect(lp); o2.connect(lp); lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.22 * v, s + 0.012);
+        out.gain.setValueAtTime(0.19 * v, Math.max(s + 0.02, e - 0.04));
+        out.gain.linearRampToValueAtTime(0, e + 0.07);
+        o1.start(s); o2.start(s); o1.stop(e + 0.1); o2.stop(e + 0.1);
+        oscs.push(o1, o2);
+        return;
+      }
+
+      // 12. CINEMATIC STRING ENSEMBLE
+      if (inst === 'strings') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 3200;
+        [-14, -5, 5, 14].forEach(det => {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth'; o.detune.value = det; o.frequency.value = f;
+          o.connect(lp); o.start(s); o.stop(e + 0.25);
+          oscs.push(o);
+        });
+        lp.connect(out);
+        const att = Math.min(0.18, dur * 0.4);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.085 * v, s + att);
+        out.gain.setValueAtTime(0.085 * v, Math.max(s + att, e - 0.08));
+        out.gain.linearRampToValueAtTime(0, e + 0.22);
+        return;
+      }
+
+      // 13. POP HORN & BRASS
+      if (inst === 'brass') {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.Q.value = 2.0;
+        lp.frequency.setValueAtTime(380, s);
+        lp.frequency.exponentialRampToValueAtTime(3400, s + 0.09);
+        lp.frequency.exponentialRampToValueAtTime(1600, e + 0.05);
+        [-8, 0, 8].forEach(det => {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth'; o.detune.value = det; o.frequency.value = f;
+          o.connect(lp); o.start(s); o.stop(e + 0.12);
+          oscs.push(o);
+        });
+        lp.connect(out);
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.14 * v, s + 0.045);
+        out.gain.setValueAtTime(0.12 * v, Math.max(s + 0.05, e - 0.05));
+        out.gain.linearRampToValueAtTime(0, e + 0.1);
+        return;
+      }
+
+      // 14. AIRY POP FLUTE
+      if (inst === 'flute') {
+        const o = ctx.createOscillator(), vib = ctx.createOscillator(), vg = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        vib.frequency.value = 5.2;
+        vg.gain.setValueAtTime(0, s); vg.gain.linearRampToValueAtTime(12, s + Math.min(0.3, dur));
+        vib.connect(vg); vg.connect(o.detune);
+
+        const nSrc = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+        nSrc.buffer = ctx._nb; nSrc.loop = true;
+        nf.type = 'bandpass'; nf.frequency.value = f * 2; nf.Q.value = 3.0;
+        ng.gain.value = 0.045 * v;
+        nSrc.connect(nf); nf.connect(ng); ng.connect(out);
+
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = f * 3.2;
+        o.connect(lp); lp.connect(out);
+
+        out.gain.setValueAtTime(0, s);
+        out.gain.linearRampToValueAtTime(0.28 * v, s + 0.055);
+        out.gain.setValueAtTime(0.25 * v, Math.max(s + 0.06, e - 0.06));
+        out.gain.linearRampToValueAtTime(0, e + 0.1);
+        o.start(s); o.stop(e + 0.12); vib.start(s); vib.stop(e + 0.12); nSrc.start(s); nSrc.stop(e + 0.12);
+        oscs.push(o, vib);
+        return;
+      }
+    }
+
+    function playNote(ctx, B, n, s, e, pc) {
+      const v = n.v || 1, tr = n.tr;
+
+      const noise = (type, hz, vol, dur, q = 1) => {
+        const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = ctx._nb; src.loop = true; f.type = type; f.frequency.value = hz; f.Q.value = q;
+        g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(0.001, s + dur);
+        src.connect(f); f.connect(g); g.connect(B.dryBus);
+        if (tr === 'clap' || tr === 'snr' || tr === 'snap') g.connect(B.reverb);
+        src.start(s); src.stop(s + dur + 0.02);
+      };
+
+      const tone = (type, f0, f1, vol, dur, bendTime = 0.06) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f0, s);
+        o.frequency.exponentialRampToValueAtTime(f1, s + Math.min(bendTime, dur));
+        g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(0.001, s + dur);
+        o.connect(g); g.connect(B.dryBus); o.start(s); o.stop(s + dur + 0.02);
+      };
+
+      // Modern Pop Drum Kit + Sidechain Ducking
+      if (tr === 'kick') {
+        if (B.scPump > 0) {
+          B.scBus.gain.cancelScheduledValues(s);
+          B.scBus.gain.setValueAtTime(1 - B.scPump, s);
+          B.scBus.gain.exponentialRampToValueAtTime(1.0, s + 0.24);
+        }
+        return tone('sine', 155, 44, 1.0 * v, 0.28, 0.045);
+      }
+      if (tr === 'clap') {
+        [0, 0.011, 0.022].forEach((off, i) => {
+          const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          src.buffer = ctx._nb; src.loop = true; f.type = 'bandpass'; f.frequency.value = 1350; f.Q.value = 1.4;
+          const d = i === 2 ? 0.18 : 0.025;
+          g.gain.setValueAtTime(0.48 * v, s + off); g.gain.exponentialRampToValueAtTime(0.001, s + off + d);
+          src.connect(f); f.connect(g); g.connect(B.dryBus); g.connect(B.reverb);
+          src.start(s + off); src.stop(s + off + d + 0.02);
+        });
+        return;
+      }
+      if (tr === 'snap') {
+        // Modern Pop Verse Finger Snap
+        noise('bandpass', 2400, 0.42 * v, 0.06, 3.2);
+        return tone('triangle', 1450, 680, 0.25 * v, 0.035, 0.015);
+      }
+      if (tr === 'snr') { noise('highpass', 1800, 0.45 * v, 0.16); return tone('triangle', 220, 145, 0.35 * v, 0.09); }
+      if (tr === 'rim') return tone('triangle', 520, 280, 0.32 * v, 0.045, 0.015);
+      if (tr === 'hat') return noise('highpass', 9200, 0.18 * v, 0.042);
+      if (tr === 'ohat') return noise('highpass', 7800, 0.20 * v, 0.26);
+      if (tr === 'crash') return noise('highpass', 5500, 0.30 * v, 1.5);
+      if (tr === 'riser') {
+        const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = ctx._nb; src.loop = true; f.type = 'bandpass'; f.Q.value = 3.5;
+        const dur = Math.max(0.2, e - s);
+        f.frequency.setValueAtTime(220, s); f.frequency.exponentialRampToValueAtTime(4800, s + dur);
+        g.gain.setValueAtTime(0.001, s); g.gain.linearRampToValueAtTime(0.24 * v, s + dur - 0.05);
+        g.gain.linearRampToValueAtTime(0, s + dur);
+        src.connect(f); f.connect(g); g.connect(B.dryBus); g.connect(B.reverb);
+        src.start(s); src.stop(s + dur + 0.02);
+        return;
+      }
+
+      const freq = 440 * Math.pow(2, (n.p - 69) / 12);
+
+      // Rhythm Guitar Stem
+      if (tr === 'gtr') {
+        const gtrInst = n.style === 'drive' ? 'eguitar' : 'cleangtr';
+        return playInstrument(ctx, B, gtrInst, freq, s, e, v, { pm: n.pm, lead: false, targetBus: B.scBus });
+      }
+
+      // Modern Pop Bass (808, Dance Bounce, or Melodic Synth Bass)
+      if (tr === 'bas') {
+        const o = ctx.createOscillator(), ws = ctx.createWaveShaper(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = (n.style === 'donk' || n.style === 'melodic') ? 'triangle' : 'sine';
+        ws.curve = mkSatCurve(n.style === '808' ? 2.2 : 1.5);
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(n.style === 'donk' ? 680 : (n.style === 'melodic' ? 520 : 240), s);
+        if (n.style === 'donk') lp.frequency.exponentialRampToValueAtTime(110, s + 0.22);
+
+        if (n.slide) {
+          o.frequency.setValueAtTime(freq * 0.5, s);
+          o.frequency.exponentialRampToValueAtTime(freq, s + 0.14);
+        } else {
+          o.frequency.setValueAtTime(freq * 1.65, s);
+          o.frequency.exponentialRampToValueAtTime(freq, s + 0.03);
+        }
+
+        g.gain.setValueAtTime(0, s);
+        g.gain.linearRampToValueAtTime(0.35 * v, s + 0.012);
+        g.gain.setValueAtTime(0.30 * v, Math.max(s + 0.02, e - 0.08));
+        g.gain.exponentialRampToValueAtTime(0.001, e + 0.12);
+
+        o.connect(ws); ws.connect(lp); lp.connect(g); g.connect(B.dryBus);
+        o.start(s); o.stop(e + 0.15); oscs.push(o);
+        return;
+      }
+
+      // Sidechained Pop Chords & Pads
+      if (tr === 'chd') {
+        const lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        lp.type = 'lowpass';
+        lp.frequency.value = n.hi ? (n.style === 'super' ? 3800 : 2100) : 950;
+        const detunes = n.style === 'super' ? [-12, 0, 12] : [-5, 5];
+        detunes.forEach(det => {
+          const o = ctx.createOscillator();
+          o.type = n.style === 'super' ? 'sawtooth' : 'triangle';
+          o.detune.value = det; o.frequency.value = freq;
+          o.connect(lp); o.start(s); o.stop(e + 0.15); oscs.push(o);
+        });
+        const vol = (n.style === 'super' ? 0.032 : 0.046) * v;
+        g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + 0.07);
+        g.gain.setValueAtTime(vol, Math.max(s + 0.1, e - 0.1)); g.gain.linearRampToValueAtTime(0, e + 0.14);
+        lp.connect(g); g.connect(B.scBus); g.connect(B.reverb);
+        return;
+      }
+
+      // Sparkly Pop Synth Pluck Counter-Melody
+      if (tr === 'arp') {
+        return playInstrument(ctx, B, 'pluck', freq, s, e, v * 0.58, { targetBus: B.scBus });
+      }
+
+      // Lead Hook Melody (Any of the 14 Instruments)
+      if (tr === 'mel') {
+        return playInstrument(ctx, B, pc.params.inst, freq, s, e, v, { lead: true });
+      }
+    }
+
+    function schedule(ctx, B, pc, keep, now, t0) {
+      const spb = 60 / pc.params.bpm;
+      pc.notes.forEach(n => {
+        if (n.t + n.d <= keep) return;
+        if (!drumsOn && DR[n.tr]) return;
+        if (!guitarOn && n.tr === 'gtr') return;
+        if (!arpOn && n.tr === 'arp') return;
+        const s = Math.max(t0 + n.t * spb, now);
+        const e = t0 + (n.t + n.d) * spb * (n.tr === 'mel' ? 0.94 : 1);
+        if (e <= s + 0.03 && !DR[n.tr]) return;
+        playNote(ctx, B, n, s, e, pc);
+      });
+    }
+
+    function params() {
+      return { mood, key: +$('key').value, bars: +$('bars').value, bpm: +$('bpm').value, temp: +$('temp').value, inst: $('inst').value, seed: +$('seed').value };
+    }
+
+    const titleOf = p => `${MOODS[p.mood].label} IN ${NAMES[p.key]} · ${p.seed}`;
+    const instName = i => INST_NAMES[i] || i.toUpperCase();
+    const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const secs = () => (piece ? (piece.params.bars * 4 * 60) / piece.params.bpm : 0);
+
+    function buildWave() {
+      const N = 160, total = piece.params.bars * 4, a = new Array(N).fill(0);
+      const W = { mel: 1, chd: 0.25, bas: 0.55, gtr: 0.42, arp: 0.32, kick: 0.6, clap: 0.45, snr: 0.4, snap: 0.35, hat: 0.12, ohat: 0.18, crash: 0.35, rim: 0.2, riser: 0.3 };
+      piece.notes.forEach(n => {
+        const i0 = Math.floor((n.t / total) * N);
+        const i1 = Math.max(i0, Math.ceil(((n.t + n.d) / total) * N) - 1);
+        for (let i = i0; i <= i1 && i < N; i++) a[i] += (W[n.tr] || 0.2) * (n.tr === 'mel' ? 0.5 + (n.p - 55) / 40 : 1);
+      });
+      const mx = Math.max(...a) || 1;
+      wv = a.map((x, i) => 0.12 + 0.88 * Math.pow(x / mx, 0.72) * (0.88 + 0.12 * Math.sin(i * 1.7 + piece.params.seed)));
+    }
+
+    function draw(frac, hoverFrac = -1) {
+      const c = $('wave'), dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+      if (!W || !H) return;
+      c.width = W * dpr; c.height = H * dpr;
+      const g = c.getContext('2d'); g.scale(dpr, dpr);
+      if (!wv.length) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const unplayed = isDark ? '#323230' : '#C8C8C3', hoverColor = isDark ? '#F8F8F6' : '#0A0A0A', accent = isDark ? '#7FA393' : '#4A6B5D';
+      const N = wv.length, step = W / N, midY = H * 0.5;
+      for (let i = 0; i < N; i++) {
+        const ratio = i / N, played = frac >= 0 && ratio < frac, hov = hoverFrac >= 0 && ratio < hoverFrac && !played;
+        g.fillStyle = played ? accent : hov ? hoverColor : unplayed;
+        const barH = Math.max(4, wv[i] * (H * 0.88));
+        g.fillRect(Math.floor(i * step) + 0.5, midY - barH / 2, 1.5, barH);
+      }
+      if (hoverFrac >= 0) { g.fillStyle = accent; g.fillRect(Math.floor(hoverFrac * W) + 0.5, 0, 1, H); }
+      const f = Math.max(0, Math.min(1, frac)), tot = secs(), cs = f * tot;
+      $('cur').textContent = fmt(cs); $('tot').textContent = fmt(tot);
+      $('tmCur').textContent = fmt(cs); $('tmTot').textContent = fmt(tot);
+      $('progi').style.width = `${f * 100}%`;
+    }
+
+    function generate(newSeed) {
+      stop(); beat = 0;
+      if (newSeed) $('seed').value = Math.floor(Math.random() * 1e6);
+      piece = compose(params());
+      const p = piece.params;
+      $('title').textContent = $('btitle').textContent = titleOf(p);
+      $('tag').textContent = MOODS[p.mood].label;
+      $('iscale').textContent = piece.scale;
+      $('iprog').textContent = piece.prog;
+      $('icount').textContent = `${piece.notes.length} EVENTS`;
+      $('iosc').textContent = instName(p.inst);
+      buildWave(); draw(0);
+    }
+
+    function play(off) {
+      const keep = off || 0;
+      stop();
+      if (!piece) generate(true);
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ac = new AC();
+      masterGain = ac.createGain();
+      masterGain.gain.value = isMuted ? 0 : volume * 0.72;
+      masterGain.connect(ac.destination);
+
+      const spb = 60 / piece.params.bpm;
+      const now = ac.currentTime + 0.08;
+      t0 = now - keep * spb;
+      const scPump = MOODS[piece.params.mood].scPump;
+      schedule(ac, buildBus(ac, masterGain, spb, scPump), piece, keep, now, t0);
+
+      playing = true;
+      setPlayUI(true);
+
+      const total = piece.params.bars * 4;
+      endTimer = setTimeout(() => {
+        if (loopEnabled) play(0);
+        else { stop(); beat = 0; draw(0); }
+      }, ((total - keep) * spb + 0.9) * 1000);
+
+      (function loop() {
+        if (!playing) return;
+        beat = (ac.currentTime - t0) / spb;
+        draw(Math.min(1, beat / total));
+        raf = requestAnimationFrame(loop);
+      })();
+    }
+
+    function setPlayUI(on) {
+      $('play').textContent = on ? 'PAUSE' : 'PLAY';
+      $('play2').textContent = on ? '❚❚ PAUSE' : '▶ PLAY';
+      $('statusText').textContent = on ? 'ACTIVE — PLAYING POP MIX' : 'STANDBY — READY';
+      $('statusDot').className = on ? 'inline-block w-2 h-2 bg-[#4A6B5D] dark:bg-[#7FA393]' : 'inline-block w-2 h-2 bg-[#737370] dark:bg-[#8A8A86]';
+    }
+
+    function stop() {
+      playing = false;
+      clearTimeout(endTimer); cancelAnimationFrame(raf);
+      oscs.forEach(o => { try { o.stop(); } catch (e) {} });
+      oscs = [];
+      if (ac) { try { ac.close(); } catch (e) {} ac = null; masterGain = null; }
+      setPlayUI(false);
+    }
+
+    function toggle() {
+      if (playing) { stop(); draw(beat / (piece.params.bars * 4)); }
+      else play(beat >= piece.params.bars * 4 - 0.1 ? 0 : beat);
+    }
+
+    async function exportWavFile() {
+      if (!piece) return;
+      showToast('MASTERING 16-BIT POP WAV...');
+      const sampleRate = 44100, totalSeconds = secs() + 2;
+      const OfflineAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const offlineCtx = new OfflineAC(2, Math.ceil(sampleRate * totalSeconds), sampleRate);
+      const master = offlineCtx.createGain();
+      master.gain.value = 0.72;
+      master.connect(offlineCtx.destination);
+      const spb = 60 / piece.params.bpm;
+      const scPump = MOODS[piece.params.mood].scPump;
+      schedule(offlineCtx, buildBus(offlineCtx, master, spb, scPump), piece, 0, 0.05, 0.05);
+      oscs = [];
+      const rendered = await offlineCtx.startRendering();
+      const url = URL.createObjectURL(audioBufferToWav(rendered));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MUSICZONE_${piece.params.mood.toUpperCase()}_${NAMES[piece.params.key]}_${piece.params.seed}.wav`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('WAV EXPORTED');
+    }
+
+    function audioBufferToWav(buffer) {
+      const ch = buffer.numberOfChannels, sr = buffer.sampleRate, n = buffer.length;
+      const blockAlign = ch * 2, dataSize = n * blockAlign;
+      const ab = new ArrayBuffer(44 + dataSize), v = new DataView(ab);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); v.setUint32(4, 36 + dataSize, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * blockAlign, true); v.setUint16(32, blockAlign, true); v.setUint16(34, 16, true);
+      ws(36, 'data'); v.setUint32(40, dataSize, true);
+      const chans = []; for (let i = 0; i < ch; i++) chans.push(buffer.getChannelData(i));
+      let off = 44;
+      for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) {
+        let s = Math.max(-1, Math.min(1, chans[c][i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+      }
+      return new Blob([ab], { type: 'audio/wav' });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0'); t.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('opacity-0'); t.classList.remove('opacity-100'); }, 2000);
+    }
+
+    function getLib() {
+      try { return JSON.parse(localStorage.getItem('mz_pop_lib_v1') || '[]'); } catch (e) { return []; }
+    }
+    function setLib(l) { try { localStorage.setItem('mz_pop_lib_v1', JSON.stringify(l)); } catch (e) {} }
+
+    function renderLib() {
+      const all = getLib(), q = searchFilter.trim().toLowerCase();
+      const filtered = all.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${titleOf(p)} ${p.mood} ${NAMES[p.key]} ${p.bpm} ${instName(p.inst)}`.toLowerCase().includes(q));
+      $('libCount').textContent = `[${String(all.length).padStart(2, '0')}]`;
+      const box = $('lib'); box.innerHTML = '';
+      if (!all.length) { box.innerHTML = '<div class="py-10 text-xs font-mono uppercase tracking-wider text-[#737370] dark:text-[#8A8A86]">ARCHIVE EMPTY — SAVE A POP TRACK TO STORE DETERMINISTIC PARAMETERS.</div>'; return; }
+      if (!filtered.length) { box.innerHTML = '<div class="py-8 text-xs font-mono uppercase tracking-wider text-[#737370] dark:text-[#8A8A86]">NO MATCH.</div>'; return; }
+      filtered.forEach(({ p, idx }) => {
+        const d = document.createElement('div');
+        d.className = 'py-3.5 flex items-center justify-between gap-3 group';
+        d.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider truncate group-hover:text-[#4A6B5D] dark:group-hover:text-[#7FA393] transition-colors">${titleOf(p)}</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#737370] dark:text-[#8A8A86] mt-1">${p.bpm} BPM · ${p.bars} BARS · ${instName(p.inst)}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-none">
+            <button data-l="${idx}" class="px-2.5 py-1 border border-[#DCDCD8] dark:border-[#242422] hover:border-[#4A6B5D] dark:hover:border-[#7FA393] hover:text-[#4A6B5D] dark:hover:text-[#7FA393] font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer">LOAD</button>
+            <button data-x="${idx}" class="px-2 py-1 text-[#737370] dark:text-[#8A8A86] hover:text-[#4A6B5D] dark:hover:text-[#7FA393] font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer">DEL</button>
+          </div>`;
+        box.appendChild(d);
+      });
+    }
+
+    function apply(p) {
+      mood = MOODS[p.mood] ? p.mood : 'radiopop'; updateMoodChips();
+      ['key', 'bars', 'bpm', 'temp', 'inst', 'seed'].forEach(k => { if ($(k) && p[k] !== undefined) $(k).value = p[k]; });
+      sync();
+    }
+
+    function updateMoodChips() {
+      document.querySelectorAll('.chip').forEach(b => {
+        const active = b.dataset.m === mood, span = b.dataset.m === 'hyperpop' ? 'col-span-2 sm:col-span-1 ' : '';
+        b.className = active
+          ? `chip ${span}py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] font-semibold bg-[#4A6B5D] text-[#F8F8F6] dark:bg-[#7FA393] dark:text-[#0A0A0A] transition-colors`
+          : `chip ${span}py-3.5 px-3 border-r border-b border-[#DCDCD8] dark:border-[#242422] font-mono text-xs uppercase tracking-[0.16em] text-[#737370] dark:text-[#8A8A86] hover:text-[#0A0A0A] dark:hover:text-[#F8F8F6] transition-colors`;
+      });
+    }
+
+    function sync() { $('bpmv').textContent = $('bpm').value; $('tv').textContent = $('temp').value; }
+
+    document.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => {
+        mood = b.dataset.m; updateMoodChips();
+        $('bpm').value = MOODS[mood].bpm;
+        $('inst').value = MOODS[mood].inst;
+        sync();
+        generate(true); play(0);
+      };
+    });
+
+    $('bpm').oninput = () => {
+      sync();
+      if (piece) {
+        const was = playing, f = beat / (piece.params.bars * 4);
+        piece.params.bpm = +$('bpm').value;
+        if (was) play(f * piece.params.bars * 4); else draw(f);
+      }
+    };
+    $('temp').oninput = sync;
+    $('gen').onclick = () => { generate(true); play(0); };
+    $('diceBtn').onclick = () => { generate(true); if (playing) play(0); };
+    $('play').onclick = $('play2').onclick = toggle;
+    $('stopBtn').onclick = () => { stop(); beat = 0; draw(0); };
+
+    $('loopBtn').onclick = () => {
+      loopEnabled = !loopEnabled;
+      $('loopBtn').textContent = loopEnabled ? 'LOOP: ON' : 'LOOP: OFF';
+      ['border-[#4A6B5D]', 'dark:border-[#7FA393]', 'text-[#4A6B5D]', 'dark:text-[#7FA393]'].forEach(c => $('loopBtn').classList.toggle(c, loopEnabled));
+      ['text-[#737370]', 'dark:text-[#8A8A86]'].forEach(c => $('loopBtn').classList.toggle(c, !loopEnabled));
+      showToast(loopEnabled ? 'LOOP ENABLED' : 'LOOP DISABLED');
+    };
+
+    function setToggle(btn, label, on, name) {
+      $(label).textContent = `${name}: ${on ? 'ON' : 'OFF'}`;
+      ['border-[#4A6B5D]', 'dark:border-[#7FA393]', 'text-[#4A6B5D]', 'dark:text-[#7FA393]'].forEach(c => $(btn).classList.toggle(c, on));
+      ['border-[#DCDCD8]', 'dark:border-[#242422]'].forEach(c => $(btn).classList.toggle(c, !on));
+    }
+    $('drumsBtn').onclick = () => { drumsOn = !drumsOn; setToggle('drumsBtn', 'drumsLabel', drumsOn, 'POP DRUMS'); if (playing) play(beat); };
+    $('gtrBtn').onclick = () => { guitarOn = !guitarOn; setToggle('gtrBtn', 'gtrLabel', guitarOn, 'RHYTHM GTR'); if (playing) play(beat); };
+    $('arpBtn').onclick = () => { arpOn = !arpOn; setToggle('arpBtn', 'arpLabel', arpOn, 'SYNTH ARP'); if (playing) play(beat); };
+
+    $('inst').onchange = () => {
+      if (piece) {
+        piece.params.inst = $('inst').value;
+        $('iosc').textContent = instName(piece.params.inst);
+        if (playing) play(beat);
+      }
+    };
+
+    ['key', 'bars', 'seed'].forEach(k => {
+      $(k).onchange = () => { const was = playing; generate(false); if (was) play(0); };
+    });
+
+    const waveEl = $('wave');
+    waveEl.addEventListener('mousemove', e => {
+      if (!piece) return;
+      const r = waveEl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      $('hoverTime').textContent = `SEEK ${fmt(f * secs())}`;
+      $('hoverTime').style.opacity = '1';
+      if (!playing) draw(beat / (piece.params.bars * 4), f);
+    });
+    waveEl.addEventListener('mouseleave', () => {
+      $('hoverTime').style.opacity = '0';
+      if (piece && !playing) draw(beat / (piece.params.bars * 4), -1);
+    });
+    waveEl.addEventListener('click', e => {
+      if (!piece) return;
+      const r = waveEl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      beat = f * piece.params.bars * 4; play(beat);
+    });
+    $('prog').addEventListener('click', e => {
+      if (!piece) return;
+      const r = $('prog').getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      beat = f * piece.params.bars * 4; play(beat);
+    });
+
+    function applyVolume() {
+      $('volLabel').textContent = isMuted ? 'MUTED' : `VOL ${Math.round(volume * 100)}%`;
+      if (masterGain && ac) masterGain.gain.setTargetAtTime(isMuted ? 0 : volume * 0.72, ac.currentTime, 0.02);
+    }
+    $('volSlider').addEventListener('input', e => { volume = +e.target.value / 100; isMuted = volume === 0; applyVolume(); });
+    $('muteBtn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (!isMuted && volume === 0) volume = 0.8;
+      $('volSlider').value = isMuted ? 0 : Math.round(volume * 100);
+      applyVolume();
+    });
+
+    $('save').onclick = () => {
+      if (!piece) return;
+      const l = getLib(); l.unshift(params()); setLib(l.slice(0, 30)); renderLib();
+      $('saveLabel').textContent = 'SAVED ✓'; showToast('SAVED TO ARCHIVE');
+      setTimeout(() => { $('saveLabel').textContent = 'SAVE ARCHIVE'; }, 1500);
+    };
+    $('exportWav').onclick = exportWavFile;
+
+    $('copy').onclick = () => {
+      if (!piece) return;
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(piece, null, 2);
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); $('copyLabel').textContent = 'COPIED ✓'; showToast('JSON COPIED TO CLIPBOARD'); }
+      catch (e) { showToast('COPY FAILED'); }
+      document.body.removeChild(ta);
+      setTimeout(() => { $('copyLabel').textContent = 'COPY JSON'; }, 1500);
+    };
+
+    $('lib').onclick = e => {
+      const l = getLib(), b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.l !== undefined) { apply(l[+b.dataset.l]); generate(false); play(0); }
+      if (b.dataset.x !== undefined) { l.splice(+b.dataset.x, 1); setLib(l); renderLib(); showToast('ENTRY REMOVED'); }
+    };
+    $('searchInput').addEventListener('input', e => { searchFilter = e.target.value; renderLib(); });
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); toggle(); }
+    });
+
+    function updateThemeUI() {
+      $('themeLabel').textContent = document.documentElement.classList.contains('dark') ? 'ALABASTER' : 'OBSIDIAN';
+      if (piece) draw(beat / (piece.params.bars * 4));
+    }
+    $('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('mz_minimal_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeUI();
+    });
+    try { if (localStorage.getItem('mz_minimal_theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    updateThemeUI();
+
+    window.addEventListener('resize', () => { if (piece) draw(beat / (piece.params.bars * 4)); });
+
+    $('bpm').value = MOODS.radiopop.bpm;
+    sync(); renderLib(); generate(true);
+  </script>
+</body>
+</html>
